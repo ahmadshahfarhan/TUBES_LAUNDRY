@@ -2,5 +2,6 @@ public class main {
     public static void main(String[] args) {
     System.out.println("HALOO BROTHERRR testing");
     System.out.println("data commmit");
+    System.out.println("kikuk");
     }    
 }
