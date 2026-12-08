@@ -34,7 +34,7 @@ git add .
 git commit -m "Menambahkan fitur ..."
 
 # Push branch ke GitHub
-git push -u origin feature/nama-fitur
+git push 
 ```
 
 ### 3. MERGE KE MAIN
