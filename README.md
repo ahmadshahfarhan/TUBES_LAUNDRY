@@ -12,9 +12,8 @@ password:
 
 if username T DAN password F = "username/password salah"
 
-
 2. daftar menu:
-- 
+
 - tambah transaksi 
 	- kategori pencucian (cuci kering, cuci setrika, setrika saja, cuci basah, satuan)  
 		jika user pilih kategori satuan -> input(keterangan_barang, tentukan harga) 
@@ -22,19 +21,20 @@ if username T DAN password F = "username/password salah"
 	- pilih layanan (reguler (3 hari), express (1 hari), premium (6 jam))
 	
 	- metode pengambilan (diantar, diambil sendiri)
-		- diantar (mobil, motor) 
+		- pilihan kendaraan yang diantar (mobil pickup, motor) 
 
-	- input (tanggal(auto generate), nama, alamat, no telp, berat(kg)) -> transaksi
+	- input (tanggal(auto generate), nama, alamat, no telp, berat(kg)keterangan) -> transaksi
 
-	- cetak nota(harga)
+	- payment (cash, qris)
 
-	-
+	- cetak nota(harga) 
+
+
 	
-- riwayat transaksi ()
+- riwayat transaksi (transaksi hari ini)
 	
-- rekap transaksi
+- rekap transaksi (semua transaksi)
 
-- 
 
 
 
