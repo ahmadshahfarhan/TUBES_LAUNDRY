@@ -18,6 +18,8 @@ Setiap anggota tim wajib membuat branch masing-masing sebelum mulai mengerjakan 
 
 Contoh:
 
+SAVE PORJECT DULU (CTRL + S) BARU COMMIT PUSH KE GITHUB
+
 ```bash
 # Mengambil update terbaru
 git pull origin main
