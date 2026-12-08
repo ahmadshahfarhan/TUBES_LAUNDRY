@@ -1,11 +1,11 @@
 package models;
 
-public class pelanggan{
+public class Pelanggan{
 	private String nama;
 	private String alamat;
 	private String noTelp;
 
-	public pelanggan(String nama, String alamat, String noTelp){
+	public Pelanggan(String nama, String alamat, String noTelp){
 		this.nama = nama;
 		this.alamat = alamat;
 		this.noTelp = noTelp;

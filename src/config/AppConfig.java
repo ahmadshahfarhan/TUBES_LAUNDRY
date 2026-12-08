@@ -1,11 +1,12 @@
 package config;
 
-public class Appconfig{
+public class AppConfig{
 	public static final String APP_NAME = "Sistem Laundry";
-	public static final String[] IDENTITAS_KELOMPOK ={
+	public static final String[] IDENTITAS_KELOMPOK = {
 		"",
 		"",
 		"",
 		"",
 		""
-	}
+	};
+}
