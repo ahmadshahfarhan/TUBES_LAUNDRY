@@ -9,8 +9,7 @@ public class main {
     System.out.println("isaaaa");
     System.out.println("pepengggg");
     System.out.println("hazzz");
-
     System.out.println("damnnn broooook");
-    System.out.println("damnnn broooook");
+    System.out.println("end");
     }    
 }
