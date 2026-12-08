@@ -4,5 +4,6 @@ public class main {
     System.out.println("data commmit");
     System.out.println("kikuk");
     System.out.println("ezyyy");
+    System.out.println("isaaaa");
     }    
 }
