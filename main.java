@@ -8,5 +8,6 @@ public class main {
     System.out.println("ezyyy");
     System.out.println("isaaaa");
     System.out.println("pepengggg");
+    System.out.println("hazzz")
     }    
 }
