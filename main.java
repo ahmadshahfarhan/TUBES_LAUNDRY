@@ -4,6 +4,6 @@ public class main {
         landing.Menu();
         System.out.println("data2");
         System.out.println("data dummy 5");
-        System.out.println("data dummy 7");
+        System.out.println("data dummy 12");
     }
 }
