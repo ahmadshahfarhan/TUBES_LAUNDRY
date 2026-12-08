@@ -5,5 +5,6 @@ public class main {
         System.out.println("data2");
         System.out.println("data dummy 5");
         System.out.println("data dummy hallo");
+        System.out.println("jancoo riksi");
     }
 }
