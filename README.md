@@ -1,5 +1,44 @@
 # TUBES_LAUNDRY
 
+### Fitur"
+1. login (single role)
+==== Sistem Laundry ====
+
+identitas kelompok:
+username:
+password:
+
+=========================
+
+if username T DAN password F = "username/password salah"
+
+
+2. daftar menu:
+- 
+- tambah transaksi 
+	- kategori pencucian (cuci kering, cuci setrika, setrika saja, cuci basah, satuan)  
+		jika user pilih kategori satuan -> input(keterangan_barang, tentukan harga) 
+	
+	- pilih layanan (reguler (3 hari), express (1 hari), premium (6 jam))
+	
+	- metode pengambilan (diantar, diambil sendiri)
+		- diantar (mobil, motor) 
+
+	- input (tanggal(auto generate), nama, alamat, no telp, berat(kg)) -> transaksi
+
+	- cetak nota(harga)
+
+	-
+	
+- riwayat transaksi ()
+	
+- rekap transaksi
+
+- 
+
+
+
+
 Repository project tugas besar Laundry – ALPRO.
 
 ## ⚠️ IMPORTANT: RULES & COLLABORATION
