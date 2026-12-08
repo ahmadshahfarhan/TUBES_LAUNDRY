@@ -7,5 +7,6 @@ public class main {
     System.out.println("kikuk");
     System.out.println("ezyyy");
     System.out.println("isaaaa");
+    System.out.println("pepengggg");
     }    
 }
