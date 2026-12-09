@@ -31,4 +31,8 @@ public class InputHelper {
             }
         }
     }
+
+    public static void closeScanner() {
+        scanner.close();
+    }
 }
