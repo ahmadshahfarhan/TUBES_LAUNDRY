@@ -44,7 +44,7 @@ public class Main {
         System.out.println("==========================================");
         System.out.println("Identitas Kelompok:");
         for (int i = 0; i < AppConfig.IDENTITAS_KELOMPOK.length; i++) {
-            System.out.println((i + 1) + ". " + AppConfig.IDENTITAS_KELOMPOK[i]);
+            System.out.println((i + 1) + "." + AppConfig.IDENTITAS_KELOMPOK[i]);
         }
         System.out.println("==========================================\n");
     }

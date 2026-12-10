@@ -25,19 +25,28 @@ public class Transaksi {
     }
 
     public String getIdTransaksi() { 
-    	return idTransaksi; }
+    	return idTransaksi; 
+    }
+
     public LocalDate getTanggal() { 
-    	return tanggal; }
+    	return tanggal; 
+    }
     public Pelanggan getPelanggan() { 
     	return pelanggan; }
     public Layanan getLayanan() { 
-    	return layanan; }
+    	return layanan; 
+    }
     public String getMetodePengambilan() { 
-    	return metodePengambilan; }
+    	return metodePengambilan; 
+    }
     public String getKendaraanAntar() { 
-    	return kendaraanAntar; }
+    	return kendaraanAntar; 
+    }
     public String getMetodePembayaran() { 
-    	return metodePembayaran; }
+    	return metodePembayaran; 
+    }
     public double getTotalHarga() { 
-    	return totalHarga; }
+    	return totalHarga; 
+    }
+
 }
