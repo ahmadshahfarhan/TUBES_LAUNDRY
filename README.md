@@ -33,7 +33,6 @@ Password           :
 
 ================================
 ```
-
 	
 - riwayat transaksi (transaksi hari ini)
 	
@@ -42,6 +41,20 @@ Password           :
 
 Setelah berhasil login, pengguna akan diarahkan ke menu utama aplikasi.
 
+=======
+- Pengguna harus memasukkan username dan password.
+- Sistem melakukan validasi kredensial.
+- Jika username atau password salah, sistem menampilkan pesan:
+
+```text
+Username atau password salah!
+```
+
+### 2. Menu Utama
+
+Setelah berhasil login, pengguna akan diarahkan ke menu utama aplikasi.
+
+>>>>>>> e1316736cefdbcbbc2f34718b2d9d5337ba4e8c7
 ```text
 ================================
           MENU LAUNDRY
