@@ -33,8 +33,6 @@ if username T DAN password F = "username/password salah"
 	
 - riwayat transaksi (transaksi hari ini)
 	
-- rekap transaksi (semua transaksi)
-
 
 GIT RULES:
 
