@@ -14,53 +14,11 @@ class Transaksi {
     private String metodePengambilan;
     private String metodePembayaran;
     private int totalHarga;
-
-    public Transaksi(String idTransaksi, String tanggal, String nama, String alamat, String noTelp, String kategori, String keteranganBarang, String layanan, int hargaSatuan, float beratCucian, String metodePengambilan, String metodePembayaran, int totalHarga) {
-        this.idTransaksi = idTransaksi;
-        this.tanggal = tanggal;
-        this.nama = nama;
-        this.alamat = alamat;
-        this.noTelp = noTelp;
-        this.kategori = kategori;
-        this.keteranganBarang = keteranganBarang;
-        this.layanan = layanan;
-        this.hargaSatuan = hargaSatuan;
-        this.beratCucian = beratCucian;
-        this.metodePengambilan = metodePengambilan;
-        this.metodePembayaran = metodePembayaran;
-        this.totalHarga = totalHarga;
-    }
-
-    public void cetakNota() {
-        System.out.println("==============");
-        System.out.println("INVOICE " + idTransaksi);
-        System.out.println("==============");
-        System.out.println("Transaksi          : " + idTransaksi);
-        System.out.println("Tanggal            : " + tanggal);
-        System.out.println("Nama Lengkap       : " + nama);
-        System.out.println("Alamat Rumah       : " + alamat);
-        System.out.println("Nomor Telpon       : " + noTelp);
-        System.out.println("Kategori           : " + kategori);
-        System.out.println("Keterangan         : " + keteranganBarang);
-        System.out.println("Layanan            : " + layanan);
-        System.out.println("Harga              : " + hargaSatuan);
-        System.out.println("Berat (kg)         : " + beratCucian);
-        System.out.println("Metode Pengambilan : " + metodePengambilan);
-        System.out.println("Metode Pembayaran  : " + metodePembayaran);
-        System.out.println("Total Harga        : " + totalHarga);
-    }
 }
 
 public class sistemlaundry {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-
-        Transaksi cust1 = new Transaksi("TRX 001", "02-02-2026", "Fahreziuy", "gedangan", "082380238522", "cuci kering", "-", "express", 10000, 20.5f, "diantar", "qris", 10000);
-        Transaksi cust2 = new Transaksi("TRX 002", "03-02-2026", "Budi Santoso", "Jl. Merdeka No. 12", "081234567890", "cuci setrika", "-", "reguler", 8000, 3.5f, "diambil sendiri", "cash", 28000);
-        Transaksi cust3 = new Transaksi("TRX 003", "04-02-2026", "Siti Aminah", "Perum Griya Asri Blok B3", "085678901234", "satuan", "Bed cover ukuran king", "premium", 35000, 1.0f, "diantar", "qris", 35000);
-        Transaksi cust4 = new Transaksi("TRX 004", "05-02-2026", "Andi Pratama", "Jl. Ahmad Yani No. 45", "082198765432", "setrika saja", "-", "reguler", 5000, 4.0f, "diambil sendiri", "cash", 20000);
-        Transaksi cust5 = new Transaksi("TRX 005", "06-02-2026", "Dewi Lestari", "Jl. Diponegoro No. 8", "087712345678", "cuci basah", "Jangan pakai pewangi", "express", 6000, 2.5f, "diantar", "qris", 15000);
-        Transaksi cust6 = new Transaksi("TRX 006", "07-02-2026", "Raka Wijaya", "Perum Taman Indah No. 21", "089654321098", "satuan", "Jas kantor 2 pcs", "express", 25000, 2.0f, "diambil sendiri", "cash", 50000);
 
         String username = "admin";
         String password = "12345";
@@ -158,13 +116,77 @@ public class sistemlaundry {
         }
     }
 
-    // iki gae tambah transaksi 
+    // iki gae tambah transaksi (hass)
     public static void tambahTransaksi(Scanner input) {
         System.out.println("\n================================");
         System.out.println("        TAMBAH TRANSAKSI        ");
         System.out.println("================================");
-        System.out.println("isi en nak kene kode mu");
-        System.out.print("\nTekan Enter untuk kembali ke menu");
+
+        //ini bagian kategori pencucian yahhhh 
+        String kategori = "";
+        String keteranganBarang = "";
+        int hargaSatuan = 0;
+        String layanan = "";
+
+        boolean validKategori =  false;
+        while (!validKategori) {
+            System.out.println("pilih kategori pencucian :");
+            System.out.println("1. cuci kering.");
+            System.out.println("2. cuci setrika.");
+            System.out.println("3. setrika saja.");
+            System.out.println("4. cuci basah.");
+            System.out.println("5. satuan.");
+            System.out.println("masukan pilihan (1-5):");
+            String pilihKategori = input.nextLine();
+
+            switch(pilihKategori) {
+            case "1" : kategori = "cuci kering"; validKategori = true; break;
+            case "2" : kategori = "cuci setrika"; validKategori = true; break;
+            case "3" : kategori = "setrika saja"; validKategori = true; break;
+            case "4" : kategori = "cuci basah"; validKategori = true; break;
+            case "5" : kategori = "satuan"; validKategori = true; break;
+            default:
+                System.out.println("pilihan tidak valid! blayy silahkan masukan angka 1-5. \n");
+            }
+        }
+
+        if (kategori.equalsIgnoreCase("satuan")) {
+            System.out.println("masukan keterangan barang (semisal: badcover, karpet, sepatu dll) :");
+            keteranganBarang = input.nextLine();
+
+            System.out.println("tentukan harga satuan (Rp) contoh (12000):");
+            hargaSatuan = Integer.parseInt(input.nextLine());
+        }
+
+
+        // ini bagian layanann blayyy
+        boolean validLayanan = false;
+        while (!validLayanan) {
+            System.out.println("\n pilih layanan: ");
+            System.out.println("1. reguler (3 hari)");
+            System.out.println("2. express (1hari)");
+            System.out.println("3. premium (6 jam)");
+            System.out.println("masukan pilihan (1-3)");
+            String pilihLayanan = input.nextLine();
+
+            switch (pilihLayanan) {
+            case "1" : layanan = "reguler (3 hari)"; validLayanan = true; break;
+            case "2" : layanan = "express (1 hari)"; validLayanan = true; break;
+            case "3" : layanan = "premium (6 jam)"; validLayanan = true; break;
+            default:
+            System.out.println("pilihan tidak valid blayy silahkan masukan angka 1-3.");  
+            }
+        }
+
+        // iki aku tampilno hasil sementara data kategori pencucian ambek layanan
+        System.out.println("\n =====data sementara=====");
+        System.out.println("ketegori : " + kategori);
+        if(kategori.equalsIgnoreCase("satuan")) {
+            System.out.println("barang : " + keteranganBarang);
+            System.out.println("harga  : Rp" + hargaSatuan);
+        }
+        System.out.println("layanan : " +layanan);
+        System.out.println("\n tekan enter untuk kembali ke menu");
         input.nextLine();
         System.out.println();
     }
