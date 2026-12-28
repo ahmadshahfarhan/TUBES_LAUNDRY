@@ -43,9 +43,34 @@ class Transaksi {
     public String getNama() { return nama; }
     public int getTotalHarga() { return totalHarga; }
 
-    // Setter disiapkan untuk Tahap 3 (Pilih Payment)
+    // Setter untuk Tahap 3 (Pilih Payment)
     public void setMetodePembayaran(String metodePembayaran) {
         this.metodePembayaran = metodePembayaran;
+    }
+
+    // Method Cetak Nota (Tahap 3)
+    public void cetakNota() {
+        System.out.println("\n================================");
+        System.out.println("         NOTA TRANSAKSI         ");
+        System.out.println("================================");
+        System.out.println("ID Transaksi       : " + idTransaksi);
+        System.out.println("Tanggal            : " + tanggal);
+        System.out.println("Nama Lengkap       : " + nama);
+        System.out.println("Alamat Rumah       : " + alamat);
+        System.out.println("Nomor Telepon      : " + noTelp);
+        System.out.println("--------------------------------");
+        System.out.println("Kategori           : " + kategori);
+        System.out.println("Keterangan         : " + keteranganBarang);
+        System.out.println("Layanan            : " + layanan);
+        System.out.println("Harga Satuan       : Rp" + hargaSatuan);
+        System.out.println("Berat (kg)         : " + beratCucian + " kg");
+        System.out.println("Metode Pengambilan : " + metodePengambilan);
+        System.out.println("Metode Pembayaran  : " + metodePembayaran);
+        System.out.println("--------------------------------");
+        System.out.println("TOTAL HARGA        : Rp" + totalHarga);
+        System.out.println("================================");
+        System.out.println("  Terima kasih telah laundry!   ");
+        System.out.println("================================");
     }
 }
 
@@ -372,6 +397,65 @@ public class sistemlaundry {
         System.out.println("---------------------------------");
         System.out.println("Data transaksi berhasil disimpan! (Total data tersimpan: " + daftarTransaksi.size() + ")");
         // === AKHIR TAHAP 2 ===
+
+        // === TAHAP 3: PILIH PAYMENT (CASH / QRIS) & CETAK NOTA ===
+        System.out.println("\n--- PILIH METODE PEMBAYARAN ---");
+        boolean validPayment = false;
+        int uangBayar = 0;
+        int kembalian = 0;
+
+        while (!validPayment) {
+            System.out.println("1. Cash");
+            System.out.println("2. QRIS");
+            System.out.print("Pilih metode pembayaran (1-2): ");
+            String pilihPayment = input.nextLine().trim();
+
+            switch (pilihPayment) {
+                case "1":
+                    metodePembayaran = "Cash";
+                    boolean validUang = false;
+                    while (!validUang) {
+                        System.out.print("Masukkan nominal uang tunai (Rp): ");
+                        try {
+                            uangBayar = Integer.parseInt(input.nextLine().trim());
+                            if (uangBayar >= totalHarga) {
+                                kembalian = uangBayar - totalHarga;
+                                validUang = true;
+                            } else {
+                                System.out.println("Uang tidak cukup! Total yang harus dibayar Rp" + totalHarga);
+                            }
+                        } catch (NumberFormatException e) {
+                            System.out.println("Input tidak valid! Masukkan nominal angka (contoh: 50000).");
+                        }
+                    }
+                    validPayment = true;
+                    break;
+
+                case "2":
+                    metodePembayaran = "QRIS";
+                    System.out.println("\nSilakan scan QRIS untuk membayar sebesar Rp" + totalHarga);
+                    System.out.print("Tekan Enter jika pembayaran QRIS sudah berhasil...");
+                    input.nextLine();
+                    validPayment = true;
+                    break;
+
+                default:
+                    System.out.println("Pilihan tidak valid! Masukkan angka 1 atau 2.\n");
+                    break;
+            }
+        }
+
+        // Update metode pembayaran pada objek yang sudah tersimpan di ArrayList
+        transaksiBaru.setMetodePembayaran(metodePembayaran);
+
+        // Cetak nota transaksi
+        transaksiBaru.cetakNota();
+        if (metodePembayaran.equals("Cash")) {
+            System.out.println("Uang Dibayar       : Rp" + uangBayar);
+            System.out.println("Kembalian          : Rp" + kembalian);
+            System.out.println("================================");
+        }
+        // === AKHIR TAHAP 3 ===
 
         System.out.print("\nTekan Enter untuk kembali ke menu...");
         input.nextLine();
