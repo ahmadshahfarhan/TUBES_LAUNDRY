@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -16,9 +17,42 @@ class Transaksi {
     private String metodePengambilan;
     private String metodePembayaran;
     private int totalHarga;
+
+    // Constructor untuk menyimpan data transaksi baru
+    public Transaksi(String idTransaksi, String tanggal, String nama, String alamat, String noTelp,
+                     String kategori, String keteranganBarang, String layanan, int hargaSatuan,
+                     float beratCucian, String metodePengambilan, String metodePembayaran, int totalHarga) {
+        this.idTransaksi = idTransaksi;
+        this.tanggal = tanggal;
+        this.nama = nama;
+        this.alamat = alamat;
+        this.noTelp = noTelp;
+        this.kategori = kategori;
+        this.keteranganBarang = keteranganBarang;
+        this.layanan = layanan;
+        this.hargaSatuan = hargaSatuan;
+        this.beratCucian = beratCucian;
+        this.metodePengambilan = metodePengambilan;
+        this.metodePembayaran = metodePembayaran;
+        this.totalHarga = totalHarga;
+    }
+
+    // Getter untuk kebutuhan Riwayat & Rekap
+    public String getIdTransaksi() { return idTransaksi; }
+    public String getTanggal() { return tanggal; }
+    public String getNama() { return nama; }
+    public int getTotalHarga() { return totalHarga; }
+
+    // Setter disiapkan untuk Tahap 3 (Pilih Payment)
+    public void setMetodePembayaran(String metodePembayaran) {
+        this.metodePembayaran = metodePembayaran;
+    }
 }
 
 public class sistemlaundry {
+    // Penyimpanan bersama untuk seluruh data transaksi
+    static ArrayList<Transaksi> daftarTransaksi = new ArrayList<>();
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
@@ -275,19 +309,69 @@ public class sistemlaundry {
         }
         // === AKHIR TAHAP 1 ===
 
-        // Tampilkan hasil sementara untuk pengecekan Tahap 1
-        System.out.println("\n===== DATA SEMENTARA =====");
-        System.out.println("Tanggal    : " + tanggal);
-        System.out.println("Nama       : " + nama);
-        System.out.println("Alamat     : " + alamat);
-        System.out.println("No. Telp   : " + noTelp);
-        System.out.println("Kategori   : " + kategori);
-        if (kategori.equalsIgnoreCase("satuan")) {
-            System.out.println("Harga/Item : Rp" + hargaSatuan);
+        // === TAHAP 2: HITUNG TOTAL HARGA & SIMPAN DATA TRANSAKSI ===
+        // 1. Tentukan harga per kg untuk kategori selain satuan
+        if (!kategori.equalsIgnoreCase("satuan")) {
+            switch (kategori) {
+                case "cuci kering":
+                    hargaSatuan = 7000;
+                    break;
+                case "cuci setrika":
+                    hargaSatuan = 8000;
+                    break;
+                case "setrika saja":
+                    hargaSatuan = 5000;
+                    break;
+                case "cuci basah":
+                    hargaSatuan = 6000;
+                    break;
+            }
         }
-        System.out.println("Layanan    : " + layanan);
-        System.out.println("Berat (kg) : " + beratCucian + " kg");
-        System.out.println("Keterangan : " + keteranganBarang);
+
+        // 2. Tentukan biaya tambahan berdasarkan kecepatan layanan
+        int biayaLayanan = 0;
+        switch (layanan) {
+            case "reguler (3 hari)":
+                biayaLayanan = 0;
+                break;
+            case "express (1 hari)":
+                biayaLayanan = 5000;
+                break;
+            case "premium (6 jam)":
+                biayaLayanan = 10000;
+                break;
+        }
+
+        // 3. Hitung subtotal dan total harga
+        int subtotalCucian = Math.round(hargaSatuan * beratCucian);
+        int totalHarga = subtotalCucian + biayaLayanan;
+
+        // 4. Generate ID transaksi otomatis (TRX 001, TRX 002, dst.)
+        String idTransaksi = String.format("TRX %03d", daftarTransaksi.size() + 1);
+
+        // Placeholder sementara sebelum digabung dengan pengambilan & Tahap 3 (payment)
+        String metodePengambilan = "-";
+        String metodePembayaran = "Belum dipilih";
+
+        // 5. Simpan objek transaksi ke dalam ArrayList
+        Transaksi transaksiBaru = new Transaksi(
+            idTransaksi, tanggal, nama, alamat, noTelp,
+            kategori, keteranganBarang, layanan, hargaSatuan,
+            beratCucian, metodePengambilan, metodePembayaran, totalHarga
+        );
+        daftarTransaksi.add(transaksiBaru);
+
+        // Tampilkan ringkasan perhitungan & status penyimpanan
+        System.out.println("\n===== RINGKASAN PERHITUNGAN =====");
+        System.out.println("ID Transaksi   : " + idTransaksi);
+        System.out.println("Harga Satuan   : Rp" + hargaSatuan);
+        System.out.println("Berat (kg)     : " + beratCucian + " kg");
+        System.out.println("Subtotal       : Rp" + subtotalCucian);
+        System.out.println("Biaya Layanan  : Rp" + biayaLayanan);
+        System.out.println("Total Harga    : Rp" + totalHarga);
+        System.out.println("---------------------------------");
+        System.out.println("Data transaksi berhasil disimpan! (Total data tersimpan: " + daftarTransaksi.size() + ")");
+        // === AKHIR TAHAP 2 ===
 
         System.out.print("\nTekan Enter untuk kembali ke menu...");
         input.nextLine();
