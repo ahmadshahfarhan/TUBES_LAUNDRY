@@ -18,7 +18,7 @@ class Transaksi {
     private String metodePembayaran;
     private int totalHarga;
 
-    // Constructor untuk menyimpan data transaksi baru
+    // iki constructor gae nyimpen data transaksi anyar
     public Transaksi(String idTransaksi, String tanggal, String nama, String alamat, String noTelp,
                      String kategori, String keteranganBarang, String layanan, int hargaSatuan,
                      float beratCucian, String metodePengambilan, String metodePembayaran, int totalHarga) {
@@ -37,18 +37,18 @@ class Transaksi {
         this.totalHarga = totalHarga;
     }
 
-    // Getter untuk kebutuhan Riwayat & Rekap
+    // iki getter gae njupuk data pas riwayat ambek rekap
     public String getIdTransaksi() { return idTransaksi; }
     public String getTanggal() { return tanggal; }
     public String getNama() { return nama; }
     public int getTotalHarga() { return totalHarga; }
 
-    // Setter untuk Tahap 3 (Pilih Payment)
+    // iki setter gae ngisi metode pembayaran pas tahap 3
     public void setMetodePembayaran(String metodePembayaran) {
         this.metodePembayaran = metodePembayaran;
     }
 
-    // Method Cetak Nota (Tahap 3)
+    // iki method gae nyetak nota transaksi
     public void cetakNota() {
         System.out.println("\n================================");
         System.out.println("         NOTA TRANSAKSI         ");
@@ -75,7 +75,7 @@ class Transaksi {
 }
 
 public class sistemlaundry {
-    // Penyimpanan bersama untuk seluruh data transaksi
+    // wadah gae nyimpen kabeh data transaksi bareng-bareng
     static ArrayList<Transaksi> daftarTransaksi = new ArrayList<>();
 
     public static void main(String[] args) {
@@ -183,7 +183,7 @@ public class sistemlaundry {
         System.out.println("        TAMBAH TRANSAKSI        ");
         System.out.println("================================");
 
-        // ini bagian kategori pencucian yahhhh
+        // iki bagian milih kategori umbah-umbah
         String kategori = "";
         String keteranganBarang = "";
         int hargaSatuan = 0;
@@ -234,7 +234,7 @@ public class sistemlaundry {
             hargaSatuan = Integer.parseInt(input.nextLine());
         }
 
-        // ini bagian layanann blayyy
+        // iki bagian milih layanan blayyy
         boolean validLayanan = false;
         while (!validLayanan) {
             System.out.println("\npilih layanan:");
@@ -262,80 +262,75 @@ public class sistemlaundry {
             }
         }
 
-        // === TAHAP 1: INPUT DATA TRANSAKSI & AUTO-GENERATE TANGGAL ===
+        // === TAHAP 1: NGLEBOKNO DATA TRANSAKSI AMBEK TANGGAL OTOMATIS ===
         System.out.println("\n--- INPUT DATA PELANGGAN & CUCIAN ---");
 
-        // Auto-generate tanggal hari ini (format: dd-MM-yyyy)
+        // nggawe tanggal otomatis dino iki (format: dd-MM-yyyy)
         LocalDate tanggalSekarang = LocalDate.now();
         DateTimeFormatter formatTanggal = DateTimeFormatter.ofPattern("dd-MM-yyyy");
         String tanggal = tanggalSekarang.format(formatTanggal);
         System.out.println("Tanggal Transaksi (Auto) : " + tanggal);
 
-        // Input Nama (tidak boleh kosong)
+        // nglebokno jeneng pelanggan, gak oleh kosong
         String nama = "";
-        while (nama.isEmpty()) {
+        while (nama.equals("")) {
             System.out.print("Nama Pelanggan           : ");
-            nama = input.nextLine().trim();
-            if (nama.isEmpty()) {
+            nama = input.nextLine();
+            if (nama.equals("")) {
                 System.out.println("Nama tidak boleh kosong!");
             }
         }
 
-        // Input Alamat (tidak boleh kosong)
+        // nglebokno alamat, gak oleh kosong
         String alamat = "";
-        while (alamat.isEmpty()) {
+        while (alamat.equals("")) {
             System.out.print("Alamat                   : ");
-            alamat = input.nextLine().trim();
-            if (alamat.isEmpty()) {
+            alamat = input.nextLine();
+            if (alamat.equals("")) {
                 System.out.println("Alamat tidak boleh kosong!");
             }
         }
 
-        // Input Nomor Telepon (tidak boleh kosong)
+        // nglebokno nomor telpon, gak oleh kosong
         String noTelp = "";
-        while (noTelp.isEmpty()) {
+        while (noTelp.equals("")) {
             System.out.print("No. Telepon              : ");
-            noTelp = input.nextLine().trim();
-            if (noTelp.isEmpty()) {
+            noTelp = input.nextLine();
+            if (noTelp.equals("")) {
                 System.out.println("No. Telepon tidak boleh kosong!");
             }
         }
 
-        // Input Berat Cucian dalam kg (validasi angka > 0)
+        // nglebokno berat cucian (kg), kudu luwih teko 0 (nggawe titik lek desimal, contoh 2.5)
         float beratCucian = 0;
         boolean validBerat = false;
         while (!validBerat) {
             System.out.print("Berat Cucian (kg)        : ");
-            String inputBerat = input.nextLine().trim().replace(",", ".");
-            try {
-                beratCucian = Float.parseFloat(inputBerat);
-                if (beratCucian > 0) {
-                    validBerat = true;
-                } else {
-                    System.out.println("Berat harus lebih dari 0 kg!");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Input tidak valid! Masukkan angka (contoh: 2.5).");
+            beratCucian = Float.parseFloat(input.nextLine());
+            if (beratCucian > 0) {
+                validBerat = true;
+            } else {
+                System.out.println("Berat harus lebih dari 0 kg!");
             }
         }
 
-        // Input Keterangan tambahan
+        // nglebokno keterangan tambahan
         System.out.print("Keterangan (isi '-' jika tidak ada) : ");
-        String keteranganInput = input.nextLine().trim();
-        if (keteranganInput.isEmpty()) {
+        String keteranganInput = input.nextLine();
+        if (keteranganInput.equals("")) {
             keteranganInput = "-";
         }
 
-        // Gabungkan jika sebelumnya kategori satuan sudah mengisi keteranganBarang
-        if (keteranganBarang.isEmpty()) {
+        // lek sakdurunge kategori satuan wis diisi keterangane, digabung nang kene
+        if (keteranganBarang.equals("")) {
             keteranganBarang = keteranganInput;
         } else if (!keteranganInput.equals("-")) {
             keteranganBarang = keteranganBarang + " | Catatan: " + keteranganInput;
         }
         // === AKHIR TAHAP 1 ===
 
-        // === TAHAP 2: HITUNG TOTAL HARGA & SIMPAN DATA TRANSAKSI ===
-        // 1. Tentukan harga per kg untuk kategori selain satuan
+        // === TAHAP 2: NGITUNG TOTAL REGO AMBEK NYIMPEN DATA TRANSAKSI ===
+        // 1. nentokno rego per kg gae kategori selain satuan
         if (!kategori.equalsIgnoreCase("satuan")) {
             switch (kategori) {
                 case "cuci kering":
@@ -353,7 +348,7 @@ public class sistemlaundry {
             }
         }
 
-        // 2. Tentukan biaya tambahan berdasarkan kecepatan layanan
+        // 2. nentokno biaya tambahan teko jenis layanane
         int biayaLayanan = 0;
         switch (layanan) {
             case "reguler (3 hari)":
@@ -367,18 +362,26 @@ public class sistemlaundry {
                 break;
         }
 
-        // 3. Hitung subtotal dan total harga
-        int subtotalCucian = Math.round(hargaSatuan * beratCucian);
+        // 3. ngitung subtotal ambek total rego
+        int subtotalCucian = (int) (hargaSatuan * beratCucian);
         int totalHarga = subtotalCucian + biayaLayanan;
 
-        // 4. Generate ID transaksi otomatis (TRX 001, TRX 002, dst.)
-        String idTransaksi = String.format("TRX %03d", daftarTransaksi.size() + 1);
+        // 4. nggawe ID transaksi otomatis (TRX 001, TRX 002, lan sak teruse)
+        int nomorUrut = daftarTransaksi.size() + 1;
+        String idTransaksi = "";
+        if (nomorUrut < 10) {
+            idTransaksi = "TRX 00" + nomorUrut;
+        } else if (nomorUrut < 100) {
+            idTransaksi = "TRX 0" + nomorUrut;
+        } else {
+            idTransaksi = "TRX " + nomorUrut;
+        }
 
-        // Placeholder sementara sebelum digabung dengan pengambilan & Tahap 3 (payment)
+        // diisi sementara disik sakdurunge digabung ambek pengambilan & pembayaran
         String metodePengambilan = "-";
         String metodePembayaran = "Belum dipilih";
 
-        // 5. Simpan objek transaksi ke dalam ArrayList
+        // 5. nyimpen data transaksi anyar nang njero ArrayList
         Transaksi transaksiBaru = new Transaksi(
             idTransaksi, tanggal, nama, alamat, noTelp,
             kategori, keteranganBarang, layanan, hargaSatuan,
@@ -386,7 +389,7 @@ public class sistemlaundry {
         );
         daftarTransaksi.add(transaksiBaru);
 
-        // Tampilkan ringkasan perhitungan & status penyimpanan
+        // nampilno ringkasan itungan ambek info lek data wis kesimpen
         System.out.println("\n===== RINGKASAN PERHITUNGAN =====");
         System.out.println("ID Transaksi   : " + idTransaksi);
         System.out.println("Harga Satuan   : Rp" + hargaSatuan);
@@ -398,7 +401,7 @@ public class sistemlaundry {
         System.out.println("Data transaksi berhasil disimpan! (Total data tersimpan: " + daftarTransaksi.size() + ")");
         // === AKHIR TAHAP 2 ===
 
-        // === TAHAP 3: PILIH PAYMENT (CASH / QRIS) & CETAK NOTA ===
+        // === TAHAP 3: MILIH PEMBAYARAN (CASH / QRIS) AMBEK NYETAK NOTA ===
         System.out.println("\n--- PILIH METODE PEMBAYARAN ---");
         boolean validPayment = false;
         int uangBayar = 0;
@@ -408,7 +411,7 @@ public class sistemlaundry {
             System.out.println("1. Cash");
             System.out.println("2. QRIS");
             System.out.print("Pilih metode pembayaran (1-2): ");
-            String pilihPayment = input.nextLine().trim();
+            String pilihPayment = input.nextLine();
 
             switch (pilihPayment) {
                 case "1":
@@ -416,16 +419,12 @@ public class sistemlaundry {
                     boolean validUang = false;
                     while (!validUang) {
                         System.out.print("Masukkan nominal uang tunai (Rp): ");
-                        try {
-                            uangBayar = Integer.parseInt(input.nextLine().trim());
-                            if (uangBayar >= totalHarga) {
-                                kembalian = uangBayar - totalHarga;
-                                validUang = true;
-                            } else {
-                                System.out.println("Uang tidak cukup! Total yang harus dibayar Rp" + totalHarga);
-                            }
-                        } catch (NumberFormatException e) {
-                            System.out.println("Input tidak valid! Masukkan nominal angka (contoh: 50000).");
+                        uangBayar = Integer.parseInt(input.nextLine());
+                        if (uangBayar >= totalHarga) {
+                            kembalian = uangBayar - totalHarga;
+                            validUang = true;
+                        } else {
+                            System.out.println("Uang tidak cukup! Total yang harus dibayar Rp" + totalHarga);
                         }
                     }
                     validPayment = true;
@@ -445,10 +444,10 @@ public class sistemlaundry {
             }
         }
 
-        // Update metode pembayaran pada objek yang sudah tersimpan di ArrayList
+        // nganyari metode pembayaran nang data sing wis kesimpen nang ArrayList
         transaksiBaru.setMetodePembayaran(metodePembayaran);
 
-        // Cetak nota transaksi
+        // nyetak nota transaksi
         transaksiBaru.cetakNota();
         if (metodePembayaran.equals("Cash")) {
             System.out.println("Uang Dibayar       : Rp" + uangBayar);
