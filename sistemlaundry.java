@@ -49,7 +49,7 @@ class Transaksi {
     }
 
     // iki method gae nyetak nota transaksi
-    public void cetakNota() {
+    public void cetakNota() {   
         System.out.println("\n================================");
         System.out.println("         NOTA TRANSAKSI         ");
         System.out.println("================================");
@@ -103,6 +103,7 @@ public class sistemlaundry {
                     System.out.println("         HALAMAN LOGIN          ");
                     System.out.println("================================");
                     System.out.println("Identitas Kelompok : Bagusan yang tadi");
+                    System.out.println("AHMAD SHAH FARHAN (NIM 108082600008)");
                     System.out.print("Username           : ");
                     String usernameInput = input.nextLine();
                     System.out.print("Password           : ");
@@ -120,8 +121,7 @@ public class sistemlaundry {
                             System.out.println();
                             System.out.println("1. Tambah Transaksi");
                             System.out.println("2. Riwayat Transaksi");
-                            System.out.println("3. Rekap Transaksi");
-                            System.out.println("4. Keluar");
+                            System.out.println("3. Keluar");
                             System.out.println();
                             System.out.println("================================");
                             System.out.print("Pilih Menu : ");
@@ -137,10 +137,6 @@ public class sistemlaundry {
                                     break;
 
                                 case "3":
-                                    rekapTransaksi(input);
-                                    break;
-
-                                case "4":
                                     System.out.println("\n------------------------");
                                     System.out.println("Logout Berhasil!");
                                     System.out.println("------------------------\n");
@@ -262,7 +258,7 @@ public class sistemlaundry {
             }
         }
 
-        // === TAHAP 1: NGLEBOKNO DATA TRANSAKSI AMBEK TANGGAL OTOMATIS ===
+        // input data pelanggan ambek auto generate tanggal
         System.out.println("\n--- INPUT DATA PELANGGAN & CUCIAN ---");
 
         // nggawe tanggal otomatis dino iki (format: dd-MM-yyyy)
@@ -327,10 +323,7 @@ public class sistemlaundry {
         } else if (!keteranganInput.equals("-")) {
             keteranganBarang = keteranganBarang + " | Catatan: " + keteranganInput;
         }
-        // === AKHIR TAHAP 1 ===
 
-        // === TAHAP 2: NGITUNG TOTAL REGO AMBEK NYIMPEN DATA TRANSAKSI ===
-        // 1. nentokno rego per kg gae kategori selain satuan
         if (!kategori.equalsIgnoreCase("satuan")) {
             switch (kategori) {
                 case "cuci kering":
@@ -367,7 +360,7 @@ public class sistemlaundry {
         int totalHarga = subtotalCucian + biayaLayanan;
 
         // 4. nggawe ID transaksi otomatis (TRX 001, TRX 002, lan sak teruse)
-        int nomorUrut = daftarTransaksi.size() + 1;
+        int nomorUrut = daftarTransaksi.size() + 1; 
         String idTransaksi = "";
         if (nomorUrut < 10) {
             idTransaksi = "TRX 00" + nomorUrut;
@@ -399,9 +392,8 @@ public class sistemlaundry {
         System.out.println("Total Harga    : Rp" + totalHarga);
         System.out.println("---------------------------------");
         System.out.println("Data transaksi berhasil disimpan! (Total data tersimpan: " + daftarTransaksi.size() + ")");
-        // === AKHIR TAHAP 2 ===
 
-        // === TAHAP 3: MILIH PEMBAYARAN (CASH / QRIS) AMBEK NYETAK NOTA ===
+        //milih cash opo qris karo cetak nota
         System.out.println("\n--- PILIH METODE PEMBAYARAN ---");
         boolean validPayment = false;
         int uangBayar = 0;
@@ -454,7 +446,6 @@ public class sistemlaundry {
             System.out.println("Kembalian          : Rp" + kembalian);
             System.out.println("================================");
         }
-        // === AKHIR TAHAP 3 ===
 
         System.out.print("\nTekan Enter untuk kembali ke menu...");
         input.nextLine();
@@ -466,20 +457,31 @@ public class sistemlaundry {
         System.out.println("\n================================");
         System.out.println("       RIWAYAT TRANSAKSI        ");
         System.out.println("================================");
-        System.out.println("isi en nak kene kode mu");
-        System.out.print("\nTekan Enter untuk kembali ke menu...");
-        input.nextLine();
-        System.out.println();
-    }
+        
+        if (daftarTransaksi.isEmpty()) {
+            System.out.println("belum ada riwayat Transaksi blayyy!");
+        } else {
 
-    // iki gae Rekap Transaksi
-    public static void rekapTransaksi(Scanner input) {
-        System.out.println("\n================================");
-        System.out.println("        REKAP TRANSAKSI         ");
-        System.out.println("================================");
-        System.out.println("isi en nak kene kode mu");
+            for(int i = 0; i < daftarTransaksi.size(); i++) {
+
+                Transaksi transaksi = daftarTransaksi.get(i);
+
+                System.out.println("-------------------------------------");
+                System.out.println("ID Transaksi : " + transaksi.getIdTransaksi());
+                System.out.println("Tanggal : " + transaksi.getTanggal());
+                System.out.println("Nama Pelanggan : " + transaksi.getNama());
+                System.out.println("Total Harga : Rp" + transaksi.getTotalHarga());
+                System.out.println("-------------------------------------");
+
+            }
+
+            System.out.println("total transaksi : " + daftarTransaksi.size());
+
+        }
+
         System.out.print("\nTekan Enter untuk kembali ke menu...");
         input.nextLine();
-        System.out.println();
+        System.out.println();  
+
     }
 }
