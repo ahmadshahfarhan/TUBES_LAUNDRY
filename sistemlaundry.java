@@ -105,6 +105,7 @@ public class sistemlaundry {
                     System.out.println("Identitas Kelompok : Bagusan yang tadi");
                     System.out.println("AHMAD SHAH FARHAN (NIM 108082600008)");
                     System.out.println("Rizky Hadistya Rahmatulloh (NIM 108082630001)");
+                    System.out.println("Muhammad Reyfan Rizki Abidin (NIM 108082600017)");
                     System.out.print("Username           : ");
                     String usernameInput = input.nextLine();
                     System.out.print("Password           : ");
